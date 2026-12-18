@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dw6uppdnhgkwc"]
+
+[ext_resource type="Texture2D" uid="uid://7gfefl4l53m4" path="res://games/doube shooter/target .png" id="1_1wuml"]
+[ext_resource type="Script" uid="uid://dkatdybihobo" path="res://games/doube shooter/target.gd" id="1_udccq"]
+[ext_resource type="Texture2D" uid="uid://b2tqaiq0b7kld" path="res://games/doube shooter/target -sheet.png" id="3_tq7xy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cpc1"]
+size = Vector2(12, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ws5la"]
+load_path = "res://.godot/imported/target -sheet.png-7b6bfa169c48fda7e9e3a57e4c7833e0.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q38o"]
+atlas = SubResource("CompressedTexture2D_ws5la")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hxtt"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1i4k"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fif3"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mtx4"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng5ua"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb2e3"]
+atlas = ExtResource("3_tq7xy")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6cpc1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5q38o")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hxtt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1i4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fif3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mtx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng5ua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tb2e3")
+}],
+"loop": 0,
+"name": &"roll",
+"speed": 8.0
+}]
+
+[node name="target" type="Node2D" unique_id=583601230]
+script = ExtResource("1_udccq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2046052489]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1166271354]
+shape = SubResource("RectangleShape2D_6cpc1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=831810675]
+visible = false
+texture = ExtResource("1_1wuml")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1624796721]
+sprite_frames = SubResource("SpriteFrames_6cpc1")
+animation = &"roll"
+frame = 5
+frame_progress = 1.0

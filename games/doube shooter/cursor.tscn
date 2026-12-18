@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://divyfbaaxy2d8"]
+
+[ext_resource type="Script" uid="uid://dnw3diunioen2" path="res://games/doube shooter/cursor.gd" id="1_m6utd"]
+[ext_resource type="Texture2D" uid="uid://birh4gsdghnlx" path="res://games/doube shooter/cursor1.png" id="2_m6utd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cpc1"]
+size = Vector2(30.000004, 30.000004)
+
+[node name="cursor" type="Node2D" unique_id=1402924214]
+z_index = 1
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_m6utd")
+speed = 70
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=101641380]
+position = Vector2(9.536743e-07, 7.1525574e-07)
+scale = Vector2(3.7500002, 3.7500002)
+texture = ExtResource("2_m6utd")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=332503978]
+rect = Rect2(-14.999998, -14.999998, 29.999996, 29.999996)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1850362427]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=100983398]
+position = Vector2(-1.3411043e-06, 1.3411043e-06)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_6cpc1")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c6o0l6brjeiw4"]
+
+[ext_resource type="Texture2D" uid="uid://c0dguihfaiaob" path="res://games/doube shooter/background 1.png" id="1_lvlx3"]
+[ext_resource type="PackedScene" uid="uid://divyfbaaxy2d8" path="res://games/doube shooter/cursor.tscn" id="2_s53x2"]
+[ext_resource type="Texture2D" uid="uid://birh4gsdghnlx" path="res://games/doube shooter/cursor1.png" id="3_fn8qy"]
+[ext_resource type="Texture2D" uid="uid://c2osmqrkl6g1a" path="res://games/doube shooter/cursor2.png" id="4_ux1i0"]
+[ext_resource type="PackedScene" uid="uid://d214huk3tm7e5" path="res://games/doube shooter/target_spawner.tscn" id="6_fn8qy"]
+
+[node name="shooter" type="Node2D" unique_id=213589602]
+
+[node name="Background1" type="Sprite2D" parent="." unique_id=199912488]
+position = Vector2(64, 32)
+texture = ExtResource("1_lvlx3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=264938665]
+anchor_mode = 0
+zoom = Vector2(9, 10.1)
+
+[node name="cursor 1" parent="." unique_id=1402924214 instance=ExtResource("2_s53x2")]
+position = Vector2(3.000001, 61)
+cursor = ExtResource("3_fn8qy")
+input = 90
+
+[node name="cursor 2" parent="." unique_id=889331484 instance=ExtResource("2_s53x2")]
+position = Vector2(124.99999, 61)
+cursor = ExtResource("4_ux1i0")
+side = 1
+input = 77
+
+[node name="target spawner" parent="." unique_id=820058117 instance=ExtResource("6_fn8qy")]
+position = Vector2(-4, 55)
+
+[node name="target spawner2" parent="." unique_id=1399684397 instance=ExtResource("6_fn8qy")]
+position = Vector2(-4, 41)
+
+[node name="target spawner3" parent="." unique_id=1006963822 instance=ExtResource("6_fn8qy")]
+position = Vector2(-4, 25)
